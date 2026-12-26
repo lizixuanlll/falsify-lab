@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+*.fvault.json

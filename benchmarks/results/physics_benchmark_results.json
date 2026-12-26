@@ -1,0 +1,482 @@
+{
+  "version": "0.2.0",
+  "n_seeds": 30,
+  "exp1_calibration_and_power": {
+    "chip_thermal_cfd": {
+      "n_seeds": 30,
+      "false_rejection_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0
+      },
+      "zero_cost_falsification_power": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0
+      },
+      "linear_misspec_redlight_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0
+      }
+    },
+    "battery_arrhenius": {
+      "n_seeds": 30,
+      "false_rejection_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0
+      },
+      "zero_cost_falsification_power": {
+        "mean": 0.94,
+        "ci95": 0.0276,
+        "std": 0.077
+      },
+      "linear_misspec_redlight_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0
+      }
+    },
+    "bioreactor_hill": {
+      "n_seeds": 30,
+      "false_rejection_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0
+      },
+      "zero_cost_falsification_power": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0
+      },
+      "linear_misspec_redlight_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  "exp2_compounding_head_to_head": {
+    "chip_thermal_cfd": {
+      "naive_lab": {
+        "total_cost_usd": {
+          "mean": 810000.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "total_crashes": {
+          "mean": 12.5667,
+          "ci95": 1.1459,
+          "std": 3.2022
+        },
+        "zero_cost_reject_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "final_lambda_min": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "false_reject_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        }
+      },
+      "greedy_bo": {
+        "total_cost_usd": {
+          "mean": 211500.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "total_crashes": {
+          "mean": 11.3667,
+          "ci95": 0.8431,
+          "std": 2.356
+        },
+        "zero_cost_reject_rate": {
+          "mean": 1.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "final_lambda_min": {
+          "mean": 0.0523,
+          "ci95": 0.0069,
+          "std": 0.0194
+        },
+        "false_reject_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        }
+      },
+      "random_doe": {
+        "total_cost_usd": {
+          "mean": 211500.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "total_crashes": {
+          "mean": 2.2667,
+          "ci95": 0.5788,
+          "std": 1.6174
+        },
+        "zero_cost_reject_rate": {
+          "mean": 1.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "final_lambda_min": {
+          "mean": 0.1089,
+          "ci95": 0.008,
+          "std": 0.0223
+        },
+        "false_reject_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        }
+      },
+      "falsify_lab": {
+        "total_cost_usd": {
+          "mean": 211500.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "total_crashes": {
+          "mean": 4.9333,
+          "ci95": 0.5864,
+          "std": 1.6386
+        },
+        "zero_cost_reject_rate": {
+          "mean": 1.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "final_lambda_min": {
+          "mean": 0.1336,
+          "ci95": 0.0106,
+          "std": 0.0295
+        },
+        "false_reject_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "battery_arrhenius": {
+      "naive_lab": {
+        "total_cost_usd": {
+          "mean": 1080000.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "total_crashes": {
+          "mean": 13.5,
+          "ci95": 1.2808,
+          "std": 3.5792
+        },
+        "zero_cost_reject_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "final_lambda_min": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "false_reject_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        }
+      },
+      "greedy_bo": {
+        "total_cost_usd": {
+          "mean": 433200.0,
+          "ci95": 25180.7596,
+          "std": 70367.7042
+        },
+        "total_crashes": {
+          "mean": 14.1,
+          "ci95": 1.3791,
+          "std": 3.8538
+        },
+        "zero_cost_reject_rate": {
+          "mean": 0.832,
+          "ci95": 0.028,
+          "std": 0.0782
+        },
+        "final_lambda_min": {
+          "mean": 0.0305,
+          "ci95": 0.0047,
+          "std": 0.0131
+        },
+        "false_reject_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        }
+      },
+      "random_doe": {
+        "total_cost_usd": {
+          "mean": 404400.0,
+          "ci95": 20744.7338,
+          "std": 57971.2176
+        },
+        "total_crashes": {
+          "mean": 3.0,
+          "ci95": 0.6711,
+          "std": 1.8754
+        },
+        "zero_cost_reject_rate": {
+          "mean": 0.864,
+          "ci95": 0.023,
+          "std": 0.0644
+        },
+        "final_lambda_min": {
+          "mean": 0.0711,
+          "ci95": 0.0065,
+          "std": 0.0182
+        },
+        "false_reject_rate": {
+          "mean": 0.0067,
+          "ci95": 0.0131,
+          "std": 0.0365
+        }
+      },
+      "falsify_lab": {
+        "total_cost_usd": {
+          "mean": 369600.0,
+          "ci95": 14623.1564,
+          "std": 40864.4521
+        },
+        "total_crashes": {
+          "mean": 3.9,
+          "ci95": 0.6534,
+          "std": 1.8261
+        },
+        "zero_cost_reject_rate": {
+          "mean": 0.9027,
+          "ci95": 0.0162,
+          "std": 0.0454
+        },
+        "final_lambda_min": {
+          "mean": 0.1082,
+          "ci95": 0.0083,
+          "std": 0.0231
+        },
+        "false_reject_rate": {
+          "mean": 0.0067,
+          "ci95": 0.0131,
+          "std": 0.0365
+        }
+      }
+    },
+    "bioreactor_hill": {
+      "naive_lab": {
+        "total_cost_usd": {
+          "mean": 324000.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "total_crashes": {
+          "mean": 58.3667,
+          "ci95": 2.1024,
+          "std": 5.875
+        },
+        "zero_cost_reject_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "final_lambda_min": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "false_reject_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        }
+      },
+      "greedy_bo": {
+        "total_cost_usd": {
+          "mean": 84600.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "total_crashes": {
+          "mean": 6.0,
+          "ci95": 1.0034,
+          "std": 2.8039
+        },
+        "zero_cost_reject_rate": {
+          "mean": 1.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "final_lambda_min": {
+          "mean": 0.073,
+          "ci95": 0.008,
+          "std": 0.0224
+        },
+        "false_reject_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        }
+      },
+      "random_doe": {
+        "total_cost_usd": {
+          "mean": 84600.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "total_crashes": {
+          "mean": 11.4333,
+          "ci95": 1.2771,
+          "std": 3.5689
+        },
+        "zero_cost_reject_rate": {
+          "mean": 1.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "final_lambda_min": {
+          "mean": 0.0886,
+          "ci95": 0.0097,
+          "std": 0.0271
+        },
+        "false_reject_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        }
+      },
+      "falsify_lab": {
+        "total_cost_usd": {
+          "mean": 84600.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "total_crashes": {
+          "mean": 15.2,
+          "ci95": 0.9463,
+          "std": 2.6444
+        },
+        "zero_cost_reject_rate": {
+          "mean": 1.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "final_lambda_min": {
+          "mean": 0.1029,
+          "ci95": 0.0106,
+          "std": 0.0295
+        },
+        "false_reject_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        }
+      }
+    }
+  },
+  "exp4_ablation_chip_cfd": {
+    "full_falsify_lab": {
+      "crashes": {
+        "mean": 5.4333,
+        "ci95": 0.5372,
+        "std": 1.5013
+      },
+      "final_lambda_min": {
+        "mean": 0.1239,
+        "ci95": 0.0074,
+        "std": 0.0205
+      },
+      "zero_cost_reject_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0
+      },
+      "sequential_false_reject_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0
+      }
+    },
+    "no_failure_as_signal": {
+      "crashes": {
+        "mean": 9.9333,
+        "ci95": 0.9059,
+        "std": 2.5316
+      },
+      "final_lambda_min": {
+        "mean": 0.1368,
+        "ci95": 0.0076,
+        "std": 0.0212
+      },
+      "zero_cost_reject_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0
+      },
+      "sequential_false_reject_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0
+      }
+    },
+    "no_joint_frontier": {
+      "crashes": {
+        "mean": 13.8333,
+        "ci95": 1.0383,
+        "std": 2.9016
+      },
+      "final_lambda_min": {
+        "mean": 0.0419,
+        "ci95": 0.0053,
+        "std": 0.0148
+      },
+      "zero_cost_reject_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0
+      },
+      "sequential_false_reject_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0
+      }
+    },
+    "no_anytime_valid": {
+      "crashes": {
+        "mean": 5.4333,
+        "ci95": 0.5372,
+        "std": 1.5013
+      },
+      "final_lambda_min": {
+        "mean": 0.1239,
+        "ci95": 0.0074,
+        "std": 0.0205
+      },
+      "zero_cost_reject_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0
+      },
+      "sequential_false_reject_rate": {
+        "mean": 0.1,
+        "ci95": 0.1092,
+        "std": 0.3051
+      }
+    }
+  }
+}

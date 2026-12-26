@@ -1,0 +1,671 @@
+{
+  "model": "deepseek-chat",
+  "domains": {
+    "chip_thermal_cfd": {
+      "domain": "chip_thermal_cfd",
+      "linear_red_light_triggered": true,
+      "linear_red_light_pvalue": 0.0,
+      "n_generations": 5,
+      "total_llm_proposed": 30,
+      "total_valid_executable_hypotheses": 30,
+      "total_falsified_at_zero_cost": 30,
+      "zero_cost_rejection_rate_pct": 100.0,
+      "total_survived": 0,
+      "naive_llm_to_lab_cost_usd": 810000.0,
+      "falsify_lab_total_cost_usd": 211500.0,
+      "net_savings_usd": 598500.0,
+      "cost_reduction_pct": 73.9,
+      "total_crashes_falsify_lab": 5,
+      "deepseek_total_tokens": 8149,
+      "generations": [
+        {
+          "generation": 1,
+          "best_rmse": 0.4355,
+          "best_formula": "0.95 * sqrt(fin_pitch_mm) / sqrt(flow_rate_lpm) * exp(0.010 * coolant_temp_c) * (1.0 + 0.15 * inlet_pressure_bar)",
+          "certificates": [
+            {
+              "name": "power_law_thermal",
+              "formula": "0.85 * (fin_pitch_mm ** 0.55) * (flow_rate_lpm ** -0.38) * exp(0.012 * coolant_temp_c) * (inlet_pressure_bar ** 0.12)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.518697,
+              "subspace_stat": 8604.8674,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "refined_ratio_exp",
+              "formula": "0.62 * (fin_pitch_mm ** 0.62) / (flow_rate_lpm ** 0.42) * exp(0.009 * coolant_temp_c) * exp(-0.08 * inlet_pressure_bar)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.899561,
+              "subspace_stat": 25891.3656,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "sqrt_coupling",
+              "formula": "0.95 * sqrt(fin_pitch_mm) / sqrt(flow_rate_lpm) * exp(0.010 * coolant_temp_c) * (1.0 + 0.15 * inlet_pressure_bar)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.435495,
+              "subspace_stat": 6059.9418,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "log_convective",
+              "formula": "1.05 * (fin_pitch_mm ** 0.58) * log1p(flow_rate_lpm) / (flow_rate_lpm ** 0.55) * exp(0.008 * coolant_temp_c) * (inlet_pressure_bar ** 0.10)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.467567,
+              "subspace_stat": 6993.7551,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "quadratic_coupling",
+              "formula": "0.72 * (fin_pitch_mm ** 0.60) * (flow_rate_lpm ** -0.40) * exp(0.011 * coolant_temp_c) * (1.0 + 0.10 * inlet_pressure_bar - 0.015 * inlet_pressure_bar ** 2)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.633418,
+              "subspace_stat": 12835.378,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "inverse_flow_exp",
+              "formula": "0.58 * (fin_pitch_mm ** 0.65) / (1.0 + 0.45 * flow_rate_lpm) * exp(0.010 * coolant_temp_c) * (inlet_pressure_bar ** 0.18)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.9727,
+              "subspace_stat": 30272.9104,
+              "subspace_crit": 72.1629
+            }
+          ],
+          "batch_crashes": 2
+        },
+        {
+          "generation": 2,
+          "best_rmse": 0.45249,
+          "best_formula": "0.6+0.9*log1p(fin_pitch_mm*2)-0.35*log1p(flow_rate_lpm)+0.02*(coolant_temp_c-30)+0.1*(inlet_pressure_bar-2)",
+          "certificates": [
+            {
+              "name": "powerlaw_ratio_v2",
+              "formula": "0.9*(fin_pitch_mm**0.8)/(flow_rate_lpm**0.45)*(1+0.02*(coolant_temp_c-30))*(1+0.15*(inlet_pressure_bar-2))",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.844717,
+              "subspace_stat": 26243.0711,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "inverse_flow_fin_exp",
+              "formula": "1.2*(fin_pitch_mm**0.7)*exp(-0.18*flow_rate_lpm)*exp(0.015*(coolant_temp_c-30))*(1+0.1*(inlet_pressure_bar-2))",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.730039,
+              "subspace_stat": 19597.403,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "convective_channel",
+              "formula": "0.8*(fin_pitch_mm**0.65)/(flow_rate_lpm**0.5+0.2)*(1+0.025*(coolant_temp_c-30))*(1+0.12*(inlet_pressure_bar-2))",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.960387,
+              "subspace_stat": 33929.2437,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "quadratic_coupling_v2",
+              "formula": "0.5+0.9*fin_pitch_mm**1.2-0.12*flow_rate_lpm+0.015*flow_rate_lpm**2+0.02*(coolant_temp_c-30)+0.08*(inlet_pressure_bar-2)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.47268,
+              "subspace_stat": 8215.2476,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "pressure_assisted_cooling",
+              "formula": "1.1*(fin_pitch_mm**0.75)/(flow_rate_lpm**0.4)*(1+0.2*inlet_pressure_bar)/(1+0.03*(coolant_temp_c-30))",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.595492,
+              "subspace_stat": 13010.7196,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "log_convective_v2",
+              "formula": "0.6+0.9*log1p(fin_pitch_mm*2)-0.35*log1p(flow_rate_lpm)+0.02*(coolant_temp_c-30)+0.1*(inlet_pressure_bar-2)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.452491,
+              "subspace_stat": 7529.2548,
+              "subspace_crit": 72.1629
+            }
+          ],
+          "batch_crashes": 0
+        },
+        {
+          "generation": 3,
+          "best_rmse": 0.23623,
+          "best_formula": "0.48 * sqrt(fin_pitch_mm) + 0.95 / (flow_rate_lpm + 0.6 * inlet_pressure_bar) + 0.016 * coolant_temp_c + 0.25",
+          "certificates": [
+            {
+              "name": "fin_flow_powerlaw",
+              "formula": "0.55 * fin_pitch_mm**0.55 / flow_rate_lpm**0.45 + 0.12 * (inlet_pressure_bar + 1.0)**(-0.35) + 0.015 * coolant_temp_c",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.534796,
+              "subspace_stat": 12799.2677,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "log_fin_inverse_flow",
+              "formula": "0.42 * log1p(fin_pitch_mm) + 1.35 / (flow_rate_lpm**0.55 + 0.4 * inlet_pressure_bar) + 0.018 * coolant_temp_c + 0.35",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.427271,
+              "subspace_stat": 8162.8297,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "exp_decay_flow",
+              "formula": "0.35 + 0.85 * exp(-0.55 * flow_rate_lpm) * (1.0 + 0.6 * fin_pitch_mm) + 0.02 * coolant_temp_c - 0.08 * inlet_pressure_bar",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.284656,
+              "subspace_stat": 3616.1939,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "sqrt_fin_pressure",
+              "formula": "0.48 * sqrt(fin_pitch_mm) + 0.95 / (flow_rate_lpm + 0.6 * inlet_pressure_bar) + 0.016 * coolant_temp_c + 0.25",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.236233,
+              "subspace_stat": 2484.7197,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "thermal_margin_ratio",
+              "formula": "0.75 * (fin_pitch_mm / (flow_rate_lpm + 0.5))**0.5 + 0.012 * coolant_temp_c + 0.30 / (inlet_pressure_bar + 0.5)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.488438,
+              "subspace_stat": 10672.5603,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "saturating_convection",
+              "formula": "0.30 + 1.10 * fin_pitch_mm / (1.0 + 0.45 * flow_rate_lpm * (1.0 + 0.25 * inlet_pressure_bar)) + 0.014 * coolant_temp_c",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.316753,
+              "subspace_stat": 4477.3877,
+              "subspace_crit": 72.1629
+            }
+          ],
+          "batch_crashes": 1
+        },
+        {
+          "generation": 4,
+          "best_rmse": 0.36426,
+          "best_formula": "0.12 + 1.55 * fin_pitch_mm / (1.0 + 0.55 * flow_rate_lpm) + 0.42 * log1p(inlet_pressure_bar) / (1.0 + 0.30 * flow_rate_lpm) + 0.006 * coolant_temp_c",
+          "certificates": [
+            {
+              "name": "gen4_fin_flow_pressure",
+              "formula": "0.18 + 0.92 * fin_pitch_mm**0.62 / (flow_rate_lpm**0.34 * (1.0 + 0.22 * inlet_pressure_bar)) + 0.0045 * (coolant_temp_c - 25.0)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.764436,
+              "subspace_stat": 29899.4499,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "gen4_log1p_convective",
+              "formula": "0.12 + 1.55 * fin_pitch_mm / (1.0 + 0.55 * flow_rate_lpm) + 0.42 * log1p(inlet_pressure_bar) / (1.0 + 0.30 * flow_rate_lpm) + 0.006 * coolant_temp_c",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.364259,
+              "subspace_stat": 6770.6414,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "gen4_parallel_channel",
+              "formula": "0.10 + 0.85 * fin_pitch_mm**0.55 / (flow_rate_lpm**0.28) + 0.0025 * coolant_temp_c + 0.08 / (1.0 + inlet_pressure_bar)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.617734,
+              "subspace_stat": 19518.7074,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "gen4_thermal_boundary",
+              "formula": "0.15 + 0.70 * fin_pitch_mm**0.60 / (flow_rate_lpm**0.30) + 0.0028 * (coolant_temp_c - 20.0) - 0.06 * log1p(inlet_pressure_bar)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.8135,
+              "subspace_stat": 33863.4071,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "gen4_exp_saturation",
+              "formula": "0.08 + 1.35 * fin_pitch_mm**0.50 * exp(-0.18 * flow_rate_lpm) + 0.05 / (1.0 + 0.5 * inlet_pressure_bar) + 0.003 * coolant_temp_c",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.47053,
+              "subspace_stat": 11310.4264,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "gen4_coupled_fin_pressure",
+              "formula": "0.20 + 0.95 * fin_pitch_mm**0.58 / (flow_rate_lpm**0.32) * (1.0 - 0.12 * log1p(inlet_pressure_bar)) + 0.0035 * coolant_temp_c",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.54978,
+              "subspace_stat": 15456.9044,
+              "subspace_crit": 72.1629
+            }
+          ],
+          "batch_crashes": 0
+        },
+        {
+          "generation": 5,
+          "best_rmse": 0.37175,
+          "best_formula": "0.50 + 0.90 * (fin_pitch_mm ** 0.65) / (flow_rate_lpm ** 0.58) + 0.12 * (coolant_temp_c / 40.0) * (inlet_pressure_bar ** -0.25)",
+          "certificates": [
+            {
+              "name": "gen5_fin_flow_powerlaw",
+              "formula": "0.62 + 0.95 * (fin_pitch_mm ** 0.55) / (flow_rate_lpm ** 0.62) + 0.06 * (inlet_pressure_bar ** 0.5) - 0.012 * coolant_temp_c",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.625692,
+              "subspace_stat": 23142.1295,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "gen5_log1p_fin_convection",
+              "formula": "0.35 + 1.05 * log1p(fin_pitch_mm) / (0.45 + flow_rate_lpm ** 0.70) + 0.10 / (inlet_pressure_bar + 0.6) - 0.010 * coolant_temp_c",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 1.075465,
+              "subspace_stat": 68440.4903,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "gen5_fin_pressure_interaction",
+              "formula": "0.55 + 0.80 * (fin_pitch_mm ** 0.60) / (flow_rate_lpm ** 0.55) + 0.18 * (fin_pitch_mm / (inlet_pressure_bar + 0.5)) - 0.011 * coolant_temp_c",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.694036,
+              "subspace_stat": 28485.3521,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "gen5_sqrt_flow_saturation",
+              "formula": "0.40 + 1.20 * (fin_pitch_mm ** 0.50) / sqrt(flow_rate_lpm + 0.35) + 0.08 * exp(-inlet_pressure_bar) - 0.009 * coolant_temp_c",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.643114,
+              "subspace_stat": 24455.7564,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "gen5_temp_viscosity_correction",
+              "formula": "0.50 + 0.90 * (fin_pitch_mm ** 0.65) / (flow_rate_lpm ** 0.58) + 0.12 * (coolant_temp_c / 40.0) * (inlet_pressure_bar ** -0.25)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.371752,
+              "subspace_stat": 8148.5005,
+              "subspace_crit": 72.1629
+            },
+            {
+              "name": "gen5_exp_channel_boundary",
+              "formula": "0.30 + 1.10 * (fin_pitch_mm ** 0.58) * exp(-0.18 * flow_rate_lpm) + 0.25 / (inlet_pressure_bar + 0.4) - 0.008 * coolant_temp_c",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.633811,
+              "subspace_stat": 23743.9548,
+              "subspace_crit": 72.1629
+            }
+          ],
+          "batch_crashes": 0
+        }
+      ]
+    },
+    "battery_arrhenius": {
+      "domain": "battery_arrhenius",
+      "linear_red_light_triggered": true,
+      "linear_red_light_pvalue": 0.0,
+      "n_generations": 5,
+      "total_llm_proposed": 30,
+      "total_valid_executable_hypotheses": 30,
+      "total_falsified_at_zero_cost": 30,
+      "zero_cost_rejection_rate_pct": 100.0,
+      "total_survived": 0,
+      "naive_llm_to_lab_cost_usd": 1080000.0,
+      "falsify_lab_total_cost_usd": 282000.0,
+      "net_savings_usd": 798000.0,
+      "cost_reduction_pct": 73.9,
+      "total_crashes_falsify_lab": 4,
+      "deepseek_total_tokens": 9567,
+      "generations": [
+        {
+          "generation": 1,
+          "best_rmse": 0.28344,
+          "best_formula": "exp(0.55 * log(li_ratio) + 0.35 * log1p(la_doping) - 0.30 * log1p(zr_doping) + 0.0006 * (sinter_temp_c - 950.0) + 0.0004 * (pressure_mpa - 180.0)) * 1.35",
+          "certificates": [
+            {
+              "name": "arrhenius_li_power",
+              "formula": "exp(-(sinter_temp_c - 900.0) / 150.0) * (li_ratio ** 1.5) * (1.0 + 0.8 * la_doping) * (1.0 - 0.5 * zr_doping) * (1.0 + 0.002 * pressure_mpa)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 1.142863,
+              "subspace_stat": 22387.4736,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "quadratic_coupling",
+              "formula": "1.2 + 0.9 * li_ratio + 0.6 * la_doping - 0.4 * zr_doping + 0.0008 * (sinter_temp_c - 950.0) + 0.0005 * (pressure_mpa - 180.0) + 0.35 * (li_ratio ** 2) - 0.25 * (la_doping * zr_doping) + 0.00002 * (sinter_temp_c - 950.0) * (pressure_mpa - 180.0)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 1.048518,
+              "subspace_stat": 18845.126,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "log_linear_ratio",
+              "formula": "exp(0.55 * log(li_ratio) + 0.35 * log1p(la_doping) - 0.30 * log1p(zr_doping) + 0.0006 * (sinter_temp_c - 950.0) + 0.0004 * (pressure_mpa - 180.0)) * 1.35",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.28344,
+              "subspace_stat": 1376.1269,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "gaussian_dopant_opt",
+              "formula": "2.1 * exp(-((la_doping - 0.40) ** 2) / 0.12) * exp(-((zr_doping - 0.30) ** 2) / 0.10) * exp(-((sinter_temp_c - 1000.0) ** 2) / 40000.0) * (li_ratio ** 1.2) * (1.0 + 0.0015 * pressure_mpa)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.844914,
+              "subspace_stat": 12232.0611,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "li_ratio_quadratic_peak",
+              "formula": "2.0 * exp(-((li_ratio - 1.22) ** 2) / 0.08) * (1.0 + 0.7 * la_doping) * (1.0 - 0.4 * zr_doping) * exp((sinter_temp_c - 950.0) / 400.0) * (1.0 + 0.001 * pressure_mpa)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.96428,
+              "subspace_stat": 15900.8354,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "pressure_sinter_coupling",
+              "formula": "1.1 + 0.8 * li_ratio + 0.0009 * (sinter_temp_c - 900.0) + 0.0006 * (pressure_mpa - 150.0) + 0.5 * la_doping - 0.35 * zr_doping + 0.000004 * (sinter_temp_c - 900.0) * (pressure_mpa - 150.0) + 0.25 * (li_ratio ** 2)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.821146,
+              "subspace_stat": 11558.0997,
+              "subspace_crit": 91.0823
+            }
+          ],
+          "batch_crashes": 1
+        },
+        {
+          "generation": 2,
+          "best_rmse": 0.65423,
+          "best_formula": "exp(-1.0/sqrt(maximum(sinter_temp_c,1.0)))*(li_ratio**2.0)*(1.0+la_doping)/(1.0+zr_doping)*(1.0+pressure_mpa/1000.0)",
+          "certificates": [
+            {
+              "name": "arrhenius_li_power_refined",
+              "formula": "exp(-1.0/sqrt(maximum(sinter_temp_c,1.0)))*(li_ratio**2.0)*(1.0+la_doping)/(1.0+zr_doping)*(1.0+pressure_mpa/1000.0)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.654229,
+              "subspace_stat": 8728.4961,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "quadratic_coupling_refined",
+              "formula": "1.0+0.5*li_ratio+0.3*la_doping-0.4*zr_doping+0.001*sinter_temp_c+0.0005*pressure_mpa+0.2*li_ratio*la_doping-0.1*li_ratio*zr_doping+0.0001*sinter_temp_c*pressure_mpa",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 20.27156,
+              "subspace_stat": 8385769.7271,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "log_linear_ratio_refined",
+              "formula": "exp(0.5*log1p(li_ratio)+0.3*log1p(la_doping)-0.2*log1p(zr_doping)+0.0005*sinter_temp_c+0.001*pressure_mpa)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 1.314692,
+              "subspace_stat": 35265.5793,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "gaussian_dopant_opt_refined",
+              "formula": "2.0*exp(-((la_doping-0.35)**2)/0.05-((zr_doping-0.25)**2)/0.05)*(1.0+0.2*li_ratio)*(1.0+pressure_mpa/500.0)*exp(-500.0/maximum(sinter_temp_c,1.0))",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.943132,
+              "subspace_stat": 18066.0514,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "li_ratio_quadratic_peak_refined",
+              "formula": "1.8*exp(-((li_ratio-1.0)**2)/0.1)*(1.0+0.5*la_doping)*(1.0-0.3*zr_doping)*(1.0+0.0003*sinter_temp_c)*(1.0+pressure_mpa/800.0)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.901625,
+              "subspace_stat": 16556.3297,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "pressure_sinter_coupling_refined",
+              "formula": "1.2*(1.0+0.1*pressure_mpa/100.0)*(1.0+0.002*sinter_temp_c)*exp(-0.5*((la_doping-0.3)**2+(zr_doping-0.2)**2))*(li_ratio**1.5)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 3.27875,
+              "subspace_stat": 219368.1695,
+              "subspace_crit": 91.0823
+            }
+          ],
+          "batch_crashes": 0
+        },
+        {
+          "generation": 3,
+          "best_rmse": 0.26116,
+          "best_formula": "1.90 + 0.85*log(li_ratio) - 0.0000025*(sinter_temp_c-1100)**2 + 0.0008*(pressure_mpa-200) - 0.45*la_doping - 0.30*zr_doping",
+          "certificates": [
+            {
+              "name": "li_sinter_quadratic_peak",
+              "formula": "0.30 + 2.15*exp(-((li_ratio-0.95)/0.22)**2) - 0.0000018*(sinter_temp_c-1080)**2 + 0.0009*(pressure_mpa-200) - 0.35*la_doping - 0.25*zr_doping",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.880275,
+              "subspace_stat": 18341.967,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "arrhenius_sinter_li_peak",
+              "formula": "0.55 + 1.65*exp(-((li_ratio-0.96)/0.20)**2)*exp(-0.000004*(sinter_temp_c-1120)**2) + 0.0007*(pressure_mpa-200) - 0.30*la_doping - 0.20*zr_doping",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.74594,
+              "subspace_stat": 13182.2896,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "dopant_compensation_linear",
+              "formula": "2.35 - 0.55*la_doping - 0.35*zr_doping - 0.45*(li_ratio-1.0)**2 + 0.0006*(pressure_mpa-200)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.426311,
+              "subspace_stat": 4439.136,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "sinter_pressure_synergy",
+              "formula": "1.15 + 0.00055*(sinter_temp_c-900) + 0.0012*(pressure_mpa-150) + 0.0000004*(sinter_temp_c-900)*(pressure_mpa-150) - 0.40*la_doping - 0.30*zr_doping",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.704658,
+              "subspace_stat": 12147.6297,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "log_li_ratio_activation",
+              "formula": "1.90 + 0.85*log(li_ratio) - 0.0000025*(sinter_temp_c-1100)**2 + 0.0008*(pressure_mpa-200) - 0.45*la_doping - 0.30*zr_doping",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.261159,
+              "subspace_stat": 1658.4894,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "sqrt_pressure_dopant_opt",
+              "formula": "2.05 - 0.50*la_doping - 0.35*zr_doping + 0.045*sqrt(pressure_mpa) - 0.0000015*(sinter_temp_c-1080)**2 - 0.40*(li_ratio-0.95)**2",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.668777,
+              "subspace_stat": 10941.3409,
+              "subspace_crit": 91.0823
+            }
+          ],
+          "batch_crashes": 1
+        },
+        {
+          "generation": 4,
+          "best_rmse": 0.63096,
+          "best_formula": "0.3 + 1.8*exp(-((log(maximum(li_ratio,0.01))-log(0.95))/0.25)**2) + 0.8*exp(-((la_doping-0.42)/0.20)**2) - 0.45*exp(-((zr_doping-0.35)/0.20)**2) + 0.0005*(sinter_temp_c-1000) + 0.001*(pressure_mpa-150)",
+          "certificates": [
+            {
+              "name": "gen4_li_opt_dopant_comp",
+              "formula": "0.35 + 1.55*exp(-((li_ratio-0.95)/0.22)**2) + 0.85*exp(-((la_doping-0.42)/0.18)**2) - 0.45*exp(-((zr_doping-0.34)/0.20)**2) + 0.00055*(sinter_temp_c-1000) + 0.0012*(pressure_mpa-150)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.689045,
+              "subspace_stat": 12641.487,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "gen4_quadratic_li_sinter",
+              "formula": "0.4 + 1.9*exp(-((li_ratio-0.93)/0.25)**2) + 0.6*exp(-((la_doping-0.40)/0.22)**2) - 0.35*exp(-((zr_doping-0.35)/0.25)**2) + 0.0004*(sinter_temp_c-1000) + 0.0009*(pressure_mpa-150) - 0.0000004*(sinter_temp_c-1000)**2",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.721476,
+              "subspace_stat": 13912.7992,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "gen4_arrhenius_pressure",
+              "formula": "0.25 + 2.2*exp(-((li_ratio-0.95)/0.20)**2)*exp(-((la_doping-0.42)/0.20)**2)*exp(-((zr_doping-0.35)/0.22)**2)*exp(-4500/maximum(sinter_temp_c,300))*sqrt(maximum(pressure_mpa,1)/150)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 1.42692,
+              "subspace_stat": 56489.2008,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "gen4_dopant_charge_balance",
+              "formula": "0.3 + 1.6*exp(-((li_ratio-0.95)/0.24)**2) + 0.9*exp(-((la_doping-zr_doping-0.08)/0.15)**2) + 0.0005*(sinter_temp_c-1000) + 0.001*(pressure_mpa-150)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.645843,
+              "subspace_stat": 10554.7652,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "gen4_pressure_sinter_synergy",
+              "formula": "0.35 + 1.7*exp(-((li_ratio-0.94)/0.23)**2) + 0.7*exp(-((la_doping-0.40)/0.20)**2) - 0.4*exp(-((zr_doping-0.35)/0.22)**2) + 0.0006*(sinter_temp_c-1000) + 0.0011*(pressure_mpa-150) + 0.000004*(sinter_temp_c-1000)*(pressure_mpa-150)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.703302,
+              "subspace_stat": 13157.8256,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "gen4_log_li_activation",
+              "formula": "0.3 + 1.8*exp(-((log(maximum(li_ratio,0.01))-log(0.95))/0.25)**2) + 0.8*exp(-((la_doping-0.42)/0.20)**2) - 0.45*exp(-((zr_doping-0.35)/0.20)**2) + 0.0005*(sinter_temp_c-1000) + 0.001*(pressure_mpa-150)",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.630959,
+              "subspace_stat": 10613.94,
+              "subspace_crit": 91.0823
+            }
+          ],
+          "batch_crashes": 0
+        },
+        {
+          "generation": 5,
+          "best_rmse": 0.30759,
+          "best_formula": "0.55 + 1.10*exp(-((sinter_temp_c - 1000.0)/300.0)**2) + 0.30*li_ratio - 0.0008*pressure_mpa",
+          "certificates": [
+            {
+              "name": "gen5_lin_opt_li_sinter",
+              "formula": "0.95 + 0.35*li_ratio + 0.0022*sinter_temp_c - 0.0009*pressure_mpa + 0.25*la_doping - 0.18*zr_doping",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 1.775973,
+              "subspace_stat": 100383.8751,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "gen5_li_sinter_quadratic",
+              "formula": "0.80 + 0.55*li_ratio + 0.0018*sinter_temp_c - 0.0006*pressure_mpa + 0.20*la_doping - 0.15*zr_doping - 0.12*li_ratio**2",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 1.339572,
+              "subspace_stat": 57099.7585,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "gen5_arrhenius_sinter",
+              "formula": "0.55 + 1.10*exp(-((sinter_temp_c - 1000.0)/300.0)**2) + 0.30*li_ratio - 0.0008*pressure_mpa",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.307586,
+              "subspace_stat": 2984.9261,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "gen5_pressure_compaction",
+              "formula": "1.20 + 0.25*li_ratio + 0.15*la_doping - 0.10*zr_doping + 0.35*log1p(pressure_mpa/100.0) - 0.0005*sinter_temp_c",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.443677,
+              "subspace_stat": 6239.671,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "gen5_dopant_balance",
+              "formula": "1.35 + 0.30*li_ratio - 0.40*(la_doping - 0.35)**2 - 0.30*(zr_doping - 0.35)**2 + 0.0008*sinter_temp_c - 0.0004*pressure_mpa",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.773979,
+              "subspace_stat": 19043.4069,
+              "subspace_crit": 91.0823
+            },
+            {
+              "name": "gen5_coupled_li_sinter_pressure",
+              "formula": "0.60 + 0.45*li_ratio + 0.0015*sinter_temp_c + 0.0006*pressure_mpa - 0.25*li_ratio*la_doping + 0.20*la_doping - 0.15*zr_doping",
+              "verdict": "FALSIFIED",
+              "falsified": true,
+              "rmse": 0.976418,
+              "subspace_stat": 30324.3395,
+              "subspace_crit": 91.0823
+            }
+          ],
+          "batch_crashes": 1
+        }
+      ]
+    }
+  },
+  "aggregate": {
+    "total_executable_llm_hypotheses": 60,
+    "total_falsified_at_zero_cost": 60,
+    "total_naive_cost_usd": 1890000.0,
+    "total_falsify_lab_cost_usd": 493500.0,
+    "total_net_savings_usd": 1396500.0,
+    "total_deepseek_tokens": 17716
+  }
+}

@@ -1,0 +1,10 @@
+services:
+  falsify-lab:
+    build: .
+    image: falsify-lab:0.1.0
+    container_name: falsify-lab
+    ports:
+      - "8000:8000"
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+    restart: unless-stopped

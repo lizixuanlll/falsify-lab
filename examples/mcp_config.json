@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "falsify-lab": {
+      "url": "http://localhost:8000/api/mcp/call",
+      "toolsManifestUrl": "http://localhost:8000/api/mcp/tools",
+      "description": "Zero-cost hypothesis falsification gate & compounding experiment planner for autonomous R&D agents (Claude, Cursor, NVIDIA Agent Toolkit, DeepSeek)."
+    }
+  }
+}
