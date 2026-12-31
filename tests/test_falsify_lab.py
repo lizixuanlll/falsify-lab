@@ -133,6 +133,30 @@ class TestFalsifyLab(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
 
+    def test_v030_shadow_pilot_formula_and_variable_cost(self) -> None:
+        bundle = load_preset("chip_thermal", seed=42)
+        vault: FalsificationVault = bundle["vault"]
+        # AST-safe nonlinear formula gate (zero eval)
+        cert_bad = vault.falsify_formula("Nonlinear_Wrong", "2.5 + 0.8*exp(-0.5*fin_pitch_mm) - 0.1*flow_rate_lpm")
+        self.assertTrue(cert_bad.falsified)
+        self.assertEqual(cert_bad.extra_queries_needed, 0)
+        # Disallowed construct must raise ValueError
+        with self.assertRaises(ValueError):
+            vault.falsify_formula("Inject", "__import__('os').system('echo hi')")
+        # Shadow pilot audit + variable cost vector
+        X_ok = np.vstack(vault._X_ok)
+        y_ok = np.asarray(vault._y_ok)
+        rivals = {
+            "Near_True": y_ok.tolist(),
+            "Wrong_Constant": [0.0] * len(y_ok),
+        }
+        pool = bundle["candidate_pool"]
+        costs = np.linspace(1000.0, 20000.0, len(pool))
+        rep = vault.shadow_pilot_audit(rivals, candidate_pool=pool, cost_vector=costs, batch_size=4)
+        self.assertEqual(rep["n_rivals_tested"], 2)
+        self.assertGreaterEqual(rep["n_falsified_zero_cost"], 1)
+        self.assertEqual(len(rep["next_batch"]["selected_indices"]), 4)
+
 
 if __name__ == "__main__":
     unittest.main()

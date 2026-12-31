@@ -1,15 +1,15 @@
-# FalsifyLab (`v0.2.0`)
+# FalsifyLab (`v0.3.0` — Enterprise Shadow Pilot Edition)
 
 **The Incremental Falsification & Experiment Compounding Engine.**
 
-[![Live Web Demo](https://img.shields.io/badge/Live_Demo-Browser_CSV_Studio-0071e3?style=for-the-badge)](https://lizixuanlll.github.io/falsify-lab/)
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo_v0.2.0-10.5281%2Fzenodo.25638751-1682d4?style=for-the-badge)](https://zenodo.org/record/25638751)
+[![Live Web Demo](https://img.shields.io/badge/Live_Demo-Enterprise_Shadow_Pilot_Studio-0071e3?style=for-the-badge)](https://lizixuanlll.github.io/falsify-lab/)
+[![Zenodo v5.0](https://img.shields.io/badge/Zenodo_v5.0-10.5281%2Fzenodo.25806336-1682d4?style=for-the-badge)](https://zenodo.org/records/25806336)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](LICENSE)
 
-> Turn disposable R&D experiments into permanent, auditable falsification assets — reject bad future hypotheses at **zero experimental cost** and plan next-batch compounding experiments on the Joint Information Frontier.
+> Turn disposable R&D experiments into permanent, auditable falsification assets — reject bad future hypotheses at **zero experimental cost** and plan cost-optimal next-batch compounding experiments on the Joint Information Frontier.
 
-- **Try Live in Browser (100% Private Local CSV Studio)**: https://lizixuanlll.github.io/falsify-lab/
-- **Underlying Theory Preprint (ICML 2027 / Zenodo)**: https://zenodo.org/record/25589613
+- **Try Live in Browser (100% Private Local Shadow Pilot Studio)**: https://lizixuanlll.github.io/falsify-lab/
+- **Underlying Theory Preprint (Zenodo v5.0, Concept DOI `10.5281/zenodo.25504026`)**: https://zenodo.org/records/25806336
 
 ---
 

@@ -7,10 +7,12 @@ at zero extra experimental cost and plans next-batch compounding experiments.
 
 from __future__ import annotations
 
+import ast
 import csv
 import hashlib
 import json
 import math
+import operator
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,6 +22,64 @@ import numpy as np
 from scipy.stats import chi2
 
 FAILED_STATUSES = {"failed", "fail", "crash", "crashed", "error", "timeout", "diverged", "nan", "inf"}
+
+_SAFE_FUNCS = {
+    "sin": np.sin,
+    "cos": np.cos,
+    "tanh": np.tanh,
+    "exp": lambda z: np.exp(np.clip(z, -20.0, 20.0)),
+    "log": lambda z: np.log(np.maximum(z, 1e-12)),
+    "log1p": lambda z: np.log1p(np.maximum(z, -0.999)),
+    "abs": np.abs,
+    "sqrt": lambda z: np.sqrt(np.maximum(z, 0.0)),
+    "maximum": np.maximum,
+    "minimum": np.minimum,
+    "sign": np.sign,
+}
+_SAFE_BINOPS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: lambda a, b: a / np.where(np.abs(b) < 1e-12, np.where(b >= 0, 1e-12, -1e-12), b),
+    ast.Pow: lambda a, b: np.power(np.clip(a, -1e4, 1e4), np.clip(b, -4.0, 4.0)),
+}
+_SAFE_UNARYOPS = {ast.UAdd: operator.pos, ast.USub: operator.neg}
+
+
+def safe_eval_formula(formula: str, X: np.ndarray, feature_names: Sequence[str]) -> np.ndarray:
+    """AST-whitelisted nonlinear formula evaluator (ZERO Python eval())."""
+    X_arr = np.asarray(X, dtype=float)
+    if X_arr.ndim == 1:
+        X_arr = X_arr.reshape(1, -1)
+    env: Dict[str, np.ndarray] = {}
+    for j, name in enumerate(feature_names):
+        env[name] = X_arr[:, j]
+        env[f"x{j}"] = X_arr[:, j]
+    tree = ast.parse(str(formula).strip(), mode="eval")
+
+    def _visit(node: ast.AST) -> Any:
+        if isinstance(node, ast.Expression):
+            return _visit(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+            return float(node.value)
+        if isinstance(node, ast.Name):
+            if node.id in env:
+                return env[node.id]
+            raise ValueError(f"Unknown variable '{node.id}'. Allowed: {list(feature_names)}")
+        if isinstance(node, ast.UnaryOp) and type(node.op) in _SAFE_UNARYOPS:
+            return _SAFE_UNARYOPS[type(node.op)](_visit(node.operand))
+        if isinstance(node, ast.BinOp) and type(node.op) in _SAFE_BINOPS:
+            return _SAFE_BINOPS[type(node.op)](_visit(node.left), _visit(node.right))
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in _SAFE_FUNCS:
+            if node.keywords:
+                raise ValueError("Keyword arguments disallowed in formulas.")
+            return _SAFE_FUNCS[node.func.id](*[_visit(a) for a in node.args])
+        raise ValueError(f"Disallowed formula construct: {type(node).__name__}")
+
+    val = np.broadcast_to(np.asarray(_visit(tree), dtype=float), (X_arr.shape[0],)).copy()
+    if not np.all(np.isfinite(val)):
+        raise ValueError("Formula evaluated to NaN/Inf on vault inputs.")
+    return val
 
 
 @dataclass
@@ -533,6 +593,95 @@ class FalsificationVault:
             summary=summary,
         )
 
+    def falsify_formula(
+        self,
+        hypothesis_name: str,
+        formula: str,
+        alpha: Optional[float] = None,
+    ) -> FalsificationCertificate:
+        """Gate a nonlinear analytical hypothesis expression safely via AST whitelist (ZERO eval())."""
+        self._ensure_compiled()
+        X_ok = np.vstack(self._X_ok)
+        y_pred = safe_eval_formula(formula, X_ok, self.feature_names)
+        return self.falsify(hypothesis_name=hypothesis_name, y_pred=y_pred, alpha=alpha)
+
+    def prequential_log_e(self, y_pred: Sequence[float]) -> Dict[str, float]:
+        """Theorem I / Proposition 1 anytime-valid Sub-Gaussian prequential cumulative log-E."""
+        self._ensure_compiled()
+        X_ok = np.vstack(self._X_ok)
+        y_ok = np.asarray(self._y_ok, dtype=float)
+        yp = np.asarray(y_pred, dtype=float).ravel()
+        n = len(y_ok)
+        if len(yp) != n:
+            raise ValueError(f"y_pred length {len(yp)} != n_ok {n}")
+        Phi = self._design_matrix(X_ok)
+        p = Phi.shape[1]
+        sigma2 = max(self._sigma_hat ** 2, 1e-8)
+        P_inv = (1.0 / max(self.ridge_lambda, 1e-3)) * np.eye(p)
+        xty = np.zeros(p)
+        log_q = 0.0
+        log_l = 0.0
+        max_log_e = 0.0
+        c_l = -0.5 * math.log(2.0 * math.pi * sigma2)
+        for i in range(n):
+            phi = Phi[i]
+            Pv = P_inv @ phi
+            quad = float(phi @ Pv)
+            pm = float(Pv @ xty)
+            pv = sigma2 * (1.0 + quad)
+            yi = float(y_ok[i])
+            log_q += -0.5 * math.log(2.0 * math.pi * pv) - 0.5 * ((yi - pm) ** 2) / pv
+            log_l += c_l - 0.5 * ((yi - float(yp[i])) ** 2) / sigma2
+            max_log_e = max(max_log_e, log_q - log_l)
+            P_inv -= np.outer(Pv, Pv) / (1.0 + quad)
+            xty += phi * yi
+        thresh = math.log(1.0 / self.alpha)
+        return {
+            "max_log_e": round(float(max_log_e), 4),
+            "threshold_log_1_over_alpha": round(float(thresh), 4),
+            "anytime_valid_falsified": bool(max_log_e >= thresh),
+        }
+
+    def shadow_pilot_audit(
+        self,
+        rival_predictions: Dict[str, Sequence[float]],
+        candidate_pool: Optional[Union[np.ndarray, Sequence[Sequence[float]]]] = None,
+        cost_vector: Optional[Sequence[float]] = None,
+        batch_size: int = 5,
+    ) -> Dict[str, Any]:
+        """One-call Enterprise Retrospective Shadow Pilot audit across multiple rival models."""
+        audit = self.audit()
+        certs = []
+        total_saved = 0.0
+        n_falsified = 0
+        for name, preds in rival_predictions.items():
+            cert = self.falsify(hypothesis_name=name, y_pred=preds)
+            ep = self.prequential_log_e(preds)
+            d_cert = cert.to_dict()
+            d_cert.update(ep)
+            certs.append(d_cert)
+            if cert.falsified:
+                n_falsified += 1
+                total_saved += cert.estimated_budget_saved_usd
+        next_batch = None
+        if candidate_pool is not None:
+            next_batch = self.recommend(
+                candidate_pool=candidate_pool,
+                batch_size=batch_size,
+                cost_vector=cost_vector,
+            ).to_dict()
+        return {
+            "version": "0.3.0",
+            "vault_name": self.name,
+            "audit": audit.to_dict(),
+            "n_rivals_tested": len(certs),
+            "n_falsified_zero_cost": n_falsified,
+            "zero_cost_falsification_rate_pct": round(100.0 * n_falsified / max(1, len(certs)), 1),
+            "total_estimated_budget_saved_usd": round(total_saved, 2),
+            "certificates": certs,
+            "next_batch": next_batch,
+        }
+
     # ------------------------------------------------------------------
     # Blindspot & Unknown-Unknown Misspecification Audit
     # ------------------------------------------------------------------
@@ -620,6 +769,7 @@ class FalsificationVault:
         competing_predictions: Optional[np.ndarray] = None,
         blindspot_weight: float = 0.65,
         use_failure_avoidance: bool = True,
+        cost_vector: Optional[Sequence[float]] = None,
         eg_steps: int = 160,
     ) -> RecommendationBatch:
         """Recommend the next batch of B highest-compounding experiments on the Joint Frontier.
@@ -648,6 +798,13 @@ class FalsificationVault:
         n_cur = len(self._X_ok)
 
         p_safe = self.failure_proximity_scores(pool) if use_failure_avoidance else np.ones(M)
+        if cost_vector is not None:
+            c_arr = np.maximum(np.asarray(cost_vector, dtype=float).ravel(), 1e-6)
+            if len(c_arr) != M:
+                raise ValueError(f"cost_vector length {len(c_arr)} != candidate pool size {M}")
+            inv_cost = float(np.mean(c_arr)) / c_arr
+        else:
+            inv_cost = np.ones(M)
 
         # Pairwise separation vectors for competing hypotheses if provided
         pair_diffs: Optional[np.ndarray] = None
@@ -691,8 +848,8 @@ class FalsificationVault:
             else:
                 grad = grad_blind
 
-            # Safety-weighted ascent
-            grad = grad * p_safe
+            # Safety- and cost-weighted ascent (information per dollar!)
+            grad = grad * p_safe * inv_cost
             step = lr / math.sqrt(1.0 + 0.05 * t)
             w = w * np.exp(step * grad)
             w /= np.sum(w)
@@ -714,8 +871,8 @@ class FalsificationVault:
             for idx in available:
                 phi = Phi_pool[idx]
                 spec_gain = float(((phi @ eigvecs) ** 2) @ sw)
-                # Combine continuous Joint Frontier weight + marginal spectral gain
-                score = float((0.55 * w[idx] / max(float(np.max(w)), 1e-12) + 0.45 * spec_gain / max(float(eigvals[-1]), 1e-6)) * p_safe[idx])
+                # Combine continuous Joint Frontier weight + marginal spectral gain, normalized by cost
+                score = float((0.55 * w[idx] / max(float(np.max(w)), 1e-12) + 0.45 * spec_gain / max(float(eigvals[-1]), 1e-6)) * p_safe[idx] * inv_cost[idx])
                 if score > best_score:
                     best_score = score
                     best_idx = idx

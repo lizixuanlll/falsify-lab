@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "falsify-lab"
-version = "0.2.0"
+version = "0.3.0"
 description = "The Incremental Falsification & Experiment Compounding Engine: turn disposable R&D experiments into permanent falsification assets that reject bad future hypotheses at zero experimental cost."
 readme = "README.md"
 requires-python = ">=3.9"
